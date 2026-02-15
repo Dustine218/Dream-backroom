@@ -31,3 +31,13 @@ function goToStory() {
     wakeScene.classList.add('hidden');
     storyScene.classList.remove('hidden');
 }
+
+function pzdkaooqoood() {
+    const btn = document.getElementById('uncryptcode');
+    const img = document.getElementById('césar');
+    btn.addEventListener('click', () => {
+      img.style.display = 'block'; 
+      btn.style.display = 'none';    
+    });
+
+}

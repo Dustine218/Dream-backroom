@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<title>DREAM</title>
+		<link rel="stylesheet" href="dream.css">
+	</head>
+	<body>
+		<main class="scene">
+			<section id="wakeScene">
+				<button id="WakeUp" type="button" onclick="startWakeSequence()">se lever.</button>
+				<img id="wakeImage" class="hidden" src="IMAGES/wake.jpg" alt="reveil">
+				<h1 id="introText" class="hidden">Où suis-je..</h1>
+				<button id="nextStep" class="hidden" type="button" onclick="goToStory()">&gt;</button>
+			</section>
+
+			<section id="storyScene" class="hidden" aria-live="polite">
+				<img id="GuideImage" src="IMAGES/hi.png" alt="personnage mysterieux">
+				<p id="guideText">
+					&laquo; vous ne devriez pas être ici, vous avez de la chance que ce soit moi qui vous ai trouvé.
+					Sortez d'ici avant qu'ils ne vous trouvent. Je suis le seul à; pouvoir vous aider &raquo;
+				</p>
+				<button id="acceptHelp" type="button">accepter l'aide de [???]</button>
+			</section>
+		</main>
+
+		<script src="dream.js"></script>
+	</body>
+</html>

@@ -85,3 +85,14 @@ img {
     font-size: clamp(1rem, 2.5vw, 1.2rem);
     text-transform: uppercase;
 }
+
+/* Formulaire (page type --> text) */
+label {
+  display: block;
+}
+
+input[type="submit"],
+label {
+  margin-top: 1rem;
+}
+

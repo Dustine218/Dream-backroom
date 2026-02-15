@@ -8,7 +8,7 @@
 	<body>
 		<main class="scene">
 			<section id="wakeScene">
-				<button id="WakeUp" type="button" onclick="startWakeSequence()">se lever.</button>
+				<button id="WakeUp" type="button" onclick="startWakeSequence()">Se lever</button>
 				<img id="wakeImage" class="hidden" src="../IMAGES/wake.jpg" alt="reveil">
 				<h1 id="introText" class="hidden">O&ugrave; suis-je..</h1>
 				<button id="nextStep" class="hidden" type="button" onclick="goToStory()">&gt;</button>
@@ -23,6 +23,26 @@
 				<button id="acceptHelp" type="button">accepter l'aide de [???]</button>
 			</section>
 		</main>
+
+
+
+
+				<p id="guideText">
+					Le type te tape à l'œil.
+					Mais il ne dit rien.
+					Remplace-le en text.
+					Et il parlera
+				</p>
+
+		<!--Formulaire mdp-->		
+		<div>
+  			<label for="pass">Mot de passe:</label>
+  			<input type="password" id="pass" name="password" minlength="8" required />
+			<div>
+  				<label for="username">Quel est le mot de passe ?</label>
+  				<input type="text" id="username" name="username" />
+			</div>
+		</div>d
 
 		<script src="../javascript/dream.js"></script>
 	</body>

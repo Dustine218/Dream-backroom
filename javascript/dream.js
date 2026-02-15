@@ -21,3 +21,13 @@ function césar() {
     });
 
 }
+
+
+function goToStory() {
+    const wakeScene = document.getElementById('wakeScene');
+    const storyScene = document.getElementById('storyScene');
+
+    // Cache la scene wake et passe a la suite
+    wakeScene.classList.add('hidden');
+    storyScene.classList.remove('hidden');
+}

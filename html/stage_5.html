@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<title>DREAM - Stage 5</title>
+		<link rel="stylesheet" href="../css/dream.css">
+	</head>
+	<body>
+		<main class="scene">
+			<h1>Stage 5</h1>
+			<p id="hintText">
+				Le type te tape a l'oeil.<br>
+				Mais il ne dit rien.<br>
+				Remplace-le en text.<br>
+				Et il parlera
+			</p>
+
+			<div>
+				<label for="pass">Mot de passe:</label>
+				<input type="password" id="pass" name="password" minlength="8" required>
+				<div>
+					<label for="username">Quel est le mot de passe ?</label>
+					<input type="text" id="username" name="username">
+				</div>
+			</div>
+
+			<div class="stage-nav">
+				<button id="prevStage" type="button">&lt;</button>
+				<button id="nextStage" type="button">FIN</button>
+			</div>
+		</main>
+
+		<script src="../javascript/common.js"></script>
+		<script src="../javascript/stage_5.js"></script>
+	</body>
+</html>

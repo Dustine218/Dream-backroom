@@ -1,4 +1,5 @@
-alert("sommeil paradoxal..")
+alert("sommeil paradoxal..");
+
 function startWakeSequence() {
     const wakeBtn = document.getElementById('WakeUp');
     const wakeImage = document.getElementById('wakeImage');
@@ -20,7 +21,11 @@ function goToStory() {
     const wakeScene = document.getElementById('wakeScene');
     const storyScene = document.getElementById('storyScene');
 
-    // Cache la scene wake(la photo où il ouvre les yeux) et passe a la suite
+    // Cache la scene wake et passe a la suite
     wakeScene.classList.add('hidden');
     storyScene.classList.remove('hidden');
+}
+
+function goToStage1() {
+    window.location.href = './stage_1.html';
 }

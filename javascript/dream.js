@@ -27,5 +27,14 @@ function goToStory() {
 }
 
 function goToStage1() {
-    window.location.href = './stage_1.html';
+    const overlay = document.getElementById('transitionOverlay');
+
+    if (overlay) {
+        overlay.classList.remove('hidden');
+    }
+
+    // Transition volontairement longue avant l'enigme 1
+    setTimeout(() => {
+        window.location.replace('./stage_1.html');
+    }, 2000);
 }

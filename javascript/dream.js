@@ -38,3 +38,21 @@ function goToStage1() {
         window.location.replace('./stage_1.html');
     }, 2000);
 }
+
+
+
+// Chronometre 
+let debutchrono = 30*60 
+const timerElement = document.getElementById('timer');
+
+setInterval(() => {
+    let minutes = parseInt(debutchrono / 60, 10);
+    let seconds = parseInt(debutchrono % 60, 10);
+    
+    minutes = minutes < 10 ? "0" + minutes : minutes;
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+
+    timerElement.innerText = `${minutes}:${seconds}`;
+    debutchrono = debutchrono <= 0 ? 0 : debutchrono - 1;
+}, 1000);
+

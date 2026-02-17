@@ -14,6 +14,31 @@ body {
     padding: 20px;
 }
 
+#timer {
+    position: fixed;
+    top: 30px;
+    right: 60px;
+    display: inline-flex;
+    padding: 15px 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: clamp(18px, 3.8vw, 28px);
+    color: #ff6b6b;
+    font-family: 'Courier New', Courier, monospace;
+    min-width: 72px;
+    text-align: center;
+}
+
+@media (max-width: 420px) {
+    #timer {
+        top: 8px;
+        right: 8px;
+        padding: 8px 10px;
+        font-size: 18px;
+    }
+}
+
 .hidden {
     display: none !important;
 }

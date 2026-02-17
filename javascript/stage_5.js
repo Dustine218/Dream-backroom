@@ -1,10 +1,13 @@
 function Verifypaswd() {
-    const text = document.getElementById("pass").value;
+    const real = document.getElementById("pass").value;
+    const verif = document.getElementById("username").value;
+    const messageEl = document.getElementById("message");
    
-
-    if (text === "Et si on rêvait ?" ) {
-        window.location.href = "../html/stage_6.html";
+    if (verif === real) {
+        window.location.href = "stage_6.html";
+        return true;
     } else {
-        alert("AHAHAHAH, tu n'as pas trouvé le mot de passe, tu es vraiment nul ! Recommence !");
+        if (messageEl) messageEl.textContent = "AHAHAH, tu t'es trompé !, réfléchis un peu avant d'agir !";
+        return false;
     }
 }

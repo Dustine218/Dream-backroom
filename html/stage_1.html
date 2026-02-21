@@ -6,15 +6,58 @@
 		<link rel="stylesheet" href="../css/dream.css">
 	</head>
 	<body>
+		<audio id="bgmStage1" loop preload="auto">
+			<source src="../AUDIO/bgm/stage1.mp3" type="audio/mpeg">
+		</audio>
 		<main class="scene">
 			<div class="image-nav">
 				<button id="prevImage" type="button">&lt;</button>
 				<button id="nextImage" type="button">&gt;</button>
 			</div>
 
-			<img id="stage1Image" src="../IMAGES/notice.jpg" alt="image enigme">
+			<div class="image-frame">
+				<img id="stage1Image" src="../IMAGES/help.png" alt="image enigme">
+				<button id="interactiveHotspot" class="hotspot hidden" type="button" aria-label="objet important"></button>
+				<button id="drawerHotspot" class="hotspot drawer hidden" type="button" aria-label="tiroir"></button>
+				<p id="helpOverlayText" class="help-overlay-text dialogue-retro hidden">Explores.Une fois que tu seras sortie d'ici je serais toujours avec toi, mais pas physiquement..</p>
+				<p id="doorCodeHint" class="door-code-hint dialogue-retro hidden"></p>
+				<div id="imageTransition" class="image-transition hidden" aria-hidden="true"></div>
+			</div>
 		</main>
+
+		<section id="noticeOverlay" class="hidden" aria-live="polite">
+			<div class="paper">
+				<button id="closeNoticeOverlay" class="paper-close" type="button" aria-label="fermer">x</button>
+				<p>Ohv vljqhv vrqw erqv... pdlqwhqdqw, lo idxw yrlu fh tx&rsquo;lo vh vrxylhqgud.</p>
+				<p>3.</p>
+			</div>
+		</section>
+
+		<section id="loginOverlay" class="hidden" aria-live="polite">
+			<div class="login-window">
+				<div class="login-titlebar">
+					<span>subconscient.exe</span>
+					<button id="closeLoginOverlay" class="login-close" type="button" aria-label="fermer">x</button>
+				</div>
+				<div class="login-body">
+					<label for="loginPassword">password</label>
+					<input id="loginPassword" type="password" autocomplete="off">
+					<button id="submitLoginPassword" type="button">valider</button>
+					<p id="loginStatus" class="login-status hidden"></p>
+				</div>
+			</div>
+		</section>
+
+		<section id="drawerOverlay" class="hidden" aria-live="polite">
+			<div class="drawer-paper">
+				<button id="closeDrawerOverlay" class="drawer-close" type="button" aria-label="fermer">x</button>
+				<img id="drawerImage" src="../IMAGES/code_de_caesar.jpg" alt="code de caesar">
+			</div>
+		</section>
 
 		<script src="../javascript/stage_1.js"></script>
 	</body>
 </html>
+
+
+

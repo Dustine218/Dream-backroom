@@ -8,10 +8,16 @@ body {
     font-family: "Courier New", Courier, monospace;
 }
 
-.scene {
-    width: min(92vw, 980px);
-    text-align: center;
-    padding: 20px;
+.dialogue-retro {
+    background: #000;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 10px 12px;
+    line-height: 1.5;
+    font-family: "Courier New", Courier, monospace;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-shadow: 0 0 2px #000;
 }
 
 #timer {
@@ -20,12 +26,12 @@ body {
     right: 60px;
     display: inline-flex;
     padding: 15px 20px;
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 9px;
     font-weight: bold;
     font-size: clamp(18px, 3.8vw, 28px);
     color: #ff6b6b;
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Courier New", Courier, monospace;
     min-width: 72px;
     text-align: center;
 }
@@ -55,7 +61,8 @@ body {
 #prevImage,
 #nextImage,
 #prevStage,
-#nextStage {
+#nextStage,
+#submitLoginPassword {
     padding: 12px 22px;
     border: 2px solid #ffffff;
     background: #000;
@@ -73,7 +80,8 @@ body {
 #prevImage:hover,
 #nextImage:hover,
 #prevStage:hover,
-#nextStage:hover {
+#nextStage:hover,
+#submitLoginPassword:hover {
     background: #ffffff;
     color: #000;
 }
@@ -89,14 +97,274 @@ button:disabled {
     line-height: 1;
 }
 
+#acceptHelp {
+    display: block;
+    margin: 18px auto 0;
+}
+
 img {
-    /* Toutes les images en format thumbnail YouTube */
     aspect-ratio: 16 / 9;
     object-fit: cover;
     width: min(90vw, 960px);
     height: auto;
     border: 1px solid #ffffff;
     box-sizing: border-box;
+}
+
+.image-frame {
+    position: relative;
+    display: inline-block;
+}
+
+.help-overlay-text {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    bottom: 8%;
+    margin: 0;
+    font-size: clamp(0.8rem, 1.8vw, 1.02rem);
+    z-index: 8;
+}
+
+.door-code-hint {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    transform: translateX(-50%);
+    margin: 0;
+    white-space: nowrap;
+    z-index: 12;
+}
+
+.image-transition {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.image-transition.active {
+    animation: imageFade 1s linear forwards;
+}
+
+@keyframes imageFade {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.hotspot {
+    position: absolute;
+    border: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+}
+
+.hotspot.notice {
+    left: 31%;
+    top: 24%;
+    width: 38%;
+    height: 56%;
+}
+
+.hotspot.exit {
+    left: 29%;
+    top: 30%;
+    width: 44%;
+    height: 68%;
+}
+
+.hotspot.login {
+    left: 26%;
+    top: 25%;
+    width: 48%;
+    height: 46%;
+}
+
+.hotspot.drawer {
+    left: calc(47% - 20px);
+    top: calc(64% + 40px);
+    width: 13%;
+    height: calc(17% + 40px);
+    z-index: 9;
+}
+
+.hotspot::after {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 10px);
+    top: -2px;
+    color: #ff2b2b;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.hotspot.drawer::after {
+    content: 'tiroir??';
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+    border-color: #ff2b2b;
+    outline: none;
+}
+
+.hotspot:hover::after,
+.hotspot:focus-visible::after {
+    opacity: 1;
+}
+
+#noticeOverlay,
+#loginOverlay,
+#drawerOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.88);
+    padding: 20px;
+}
+
+.paper {
+    position: relative;
+    width: min(92vw, 760px);
+    background: #f2ecda;
+    color: #111;
+    border: 2px solid #fff;
+    padding: 28px 26px 24px;
+    text-align: left;
+    line-height: 1.7;
+    font-size: clamp(1rem, 2.6vw, 1.2rem);
+}
+
+.drawer-paper {
+    position: relative;
+    width: min(96vw, 1200px);
+    height: min(90vh, 1200px);
+    display: grid;
+    place-items: center;
+    padding-top: 28px;
+}
+
+.drawer-paper img {
+    max-width: 100%;
+    max-height: calc(90vh - 40px);
+    width: auto;
+    height: auto;
+    border: 2px solid #fff;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+.paper-close {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    border: 1px solid #111;
+    background: transparent;
+    color: #111;
+    padding: 4px 8px;
+    text-transform: lowercase;
+    letter-spacing: 0;
+}
+
+.login-window {
+    position: relative;
+    width: min(92vw, 520px);
+    border: 2px solid #c7c7c7;
+    box-shadow: 0 0 0 2px #001f6d;
+    background: #d4d0c8;
+    color: #000;
+}
+
+.login-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #0a246a, #3a6ea5);
+    color: #fff;
+    padding: 6px 8px;
+    font-size: 0.95rem;
+}
+
+.login-close {
+    border: 1px solid #eee;
+    background: #c0c0c0;
+    color: #000;
+    width: 28px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.login-body {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    text-align: left;
+}
+
+.login-body label {
+    color: #000;
+    text-transform: lowercase;
+}
+
+#loginPassword {
+    width: 100%;
+    padding: 10px;
+    border: 2px inset #f2f2f2;
+    background: #fff;
+    color: #000;
+    font-family: "Courier New", Courier, monospace;
+    box-sizing: border-box;
+}
+
+.login-status {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 30;
+    min-width: 260px;
+    padding: 14px 18px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #000;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 1.05rem;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.login-status.success {
+    background: #198f3a;
+    color: #fff;
+}
+
+.login-status.error {
+    background: #b51111;
+    color: #fff;
+}
+
+.shake {
+    animation: shake 0.28s linear;
+}
+
+@keyframes shake {
+    0% { transform: translate(-50%, -50%) translateX(0); }
+    25% { transform: translate(-50%, -50%) translateX(-3px); }
+    50% { transform: translate(-50%, -50%) translateX(3px); }
+    75% { transform: translate(-50%, -50%) translateX(-2px); }
+    100% { transform: translate(-50%, -50%) translateX(0); }
 }
 
 #wakeImage {
@@ -119,9 +387,7 @@ img {
 #guideText {
     margin: 20px auto 0;
     max-width: 820px;
-    line-height: 1.7;
     font-size: clamp(1rem, 2.5vw, 1.2rem);
-    text-transform: uppercase;
 }
 
 #imageCounter {
@@ -164,7 +430,6 @@ img {
     }
 }
 
-/* Formulaire (page type --> text) */
 label {
     display: block;
 }
@@ -173,3 +438,33 @@ input[type="submit"],
 label {
     margin-top: 1rem;
 }
+
+
+
+
+
+
+
+.drawer-close {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    border: 2px solid #fff;
+    background: #000;
+    color: #fff;
+    padding: 4px 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.drawer-close:hover {
+    background: #fff;
+    color: #000;
+}
+
+#drawerImage {
+    cursor: pointer;
+}
+

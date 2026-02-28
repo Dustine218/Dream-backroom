@@ -6,28 +6,38 @@
 		<link rel="stylesheet" href="../css/dream.css">
 	</head>
 	<body>
+		<button class="help-button" aria-label="Aide">?</button>
+		<div class="help-overlay" id="helpOverlay">
+			<div class="help-overlay-content">
+				<button class="help-overlay-close" aria-label="Fermer">&times;</button>
+				<p id="helpText">Texte d'aide par défaut.</p>
+			</div>
+		</div>
 		<main class="scene">
 			<h1>Stage 5</h1>
 			<p id="hintText">
-				Le type te tape a l'oeil.<br>
+				Le type te tape à l’œil.<br>
 				Mais il ne dit rien.<br>
-				Remplace-le en text.<br>
-				Et il parlera
+				Remplace‑le en texte.<br>
+				Et il parlera.
 			</p>
 
 			<div>
 				<label for="pass">Mot de passe:</label>
-				<input type="password" id="pass" name="password" value="1234">  <!-- Le mot de passe déja entré est dans la "value" -->
+				<input type="password" id="pass" name="password" value="Hypnose@1">  
 				<div>
 					<label for="username">Quel est le mot de passe ?</label>
 					<input type="text" id="username" name="username">
 				</div>
 				<button id="submit" type="button" onclick="Verifypaswd()">Soumettre</button>
 				<div id="message" aria-live="polite"></div>
-			</div>
+				</div>
 		</main>
 
 		<script src="../javascript/common.js"></script>
 		<script src="../javascript/stage_5.js"></script>
+		<script>
+			setupHelp('Le mot de passe est caché dans la page, essaie de remplacer le champ password par un champ texte.');
+		</script>
 	</body>
 </html>

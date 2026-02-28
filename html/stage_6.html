@@ -6,6 +6,13 @@
 		<link rel="stylesheet" href="../css/dream.css">
 	</head>
 	<body>
+		<button class="help-button" aria-label="Aide">?</button>
+		<div class="help-overlay" id="helpOverlay">
+			<div class="help-overlay-content">
+				<button class="help-overlay-close" aria-label="Fermer">&times;</button>
+				<p id="helpText">Texte d'aide par défaut.</p>
+			</div>
+		</div>
 		<main class="scene">
 			<h1>Stage 6</h1>
 			<p id="hintText">
@@ -13,5 +20,12 @@
                 Mais ce n'est pas fini, il te reste encore une énigme à résoudre.<br>
                 Le mot de passe que tu as trouvé est en fait une question.<br>
                 Tu dois trouver la réponse à cette question pour pouvoir continuer.
+            </p>
+		</main>
+		<script src="../javascript/common.js"></script>
+		<script src="../javascript/stage_6.js"></script>
+		<script>
+			setupHelp('Dernière étape : réfléchis à ce que rapporte le mot de passe que tu as découvert.');
+		</script>
 	</body>
 </html>

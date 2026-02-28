@@ -6,13 +6,23 @@
 		<link rel="stylesheet" href="../css/dream.css">
 	</head>
 	<body>
+		<button class="help-button" aria-label="Aide">?</button>
+		<div class="help-overlay" id="helpOverlay">
+			<div class="help-overlay-content">
+				<button class="help-overlay-close" aria-label="Fermer">&times;</button>
+				<p id="helpText">Texte d'aide par défaut.</p>
+			</div>
+		</div>
 		<main class="scene">
 			<h1>Stage 3</h1>
-			<p>y'aura l'énigme 3 etc.</p>
+			<p>Y auras l'énigme 3, etc.</p>
 
 		</main>
 
 		<script src="../javascript/common.js"></script>
 		<script src="../javascript/stage_3.js"></script>
+		<script>
+			setupHelp('Collabore avec l’énigme du stage 3 et n’oublie pas de revenir en arrière si nécessaire.');
+		</script>
 	</body>
 </html>

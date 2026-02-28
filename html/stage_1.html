@@ -6,6 +6,15 @@
 		<link rel="stylesheet" href="../css/dream.css">
 	</head>
 	<body>
+		<!-- help button that shows a page-specific message -->
+		<button class="help-button" aria-label="Aide">?</button>
+		<div class="help-overlay" id="helpOverlay">
+			<div class="help-overlay-content">
+				<button class="help-overlay-close" aria-label="Fermer">&times;</button>
+				<p id="helpText">Texte d'aide par défaut.</p>
+			</div>
+		</div>
+
 		<audio id="bgmStage1" loop preload="auto">
 			<source src="../AUDIO/bgm/intro.mp3" type="audio/mpeg">
 		</audio>
@@ -18,10 +27,10 @@
 			<div id="timer"></div>
 
 			<div class="image-frame">
-				<img id="stage1Image" src="../IMAGES/help.png" alt="image enigme">
+				<img id="stage1Image" src="../IMAGES/help.png" alt="image énigme">
 				<button id="interactiveHotspot" class="hotspot hidden" type="button" aria-label="objet important"></button>
 				<button id="drawerHotspot" class="hotspot drawer hidden" type="button" aria-label="tiroir"></button>
-				<p id="helpOverlayText" class="help-overlay-text dialogue-retro hidden">Explores.Une fois que tu seras sortie d'ici je serais toujours avec toi, mais pas physiquement..</p>
+				<p id="helpOverlayText" class="help-overlay-text dialogue-retro hidden">Explore. Une fois que tu seras sorti d'ici, je serai toujours avec toi, mais pas physiquement.</p>
 				<p id="doorCodeHint" class="door-code-hint dialogue-retro hidden"></p>
 				<div id="imageTransition" class="image-transition hidden" aria-hidden="true"></div>
 			</div>
@@ -57,7 +66,12 @@
 			</div>
 		</section>
 
+		<script src="../javascript/common.js"></script>
 		<script src="../javascript/stage_1.js"></script>
+		<script>
+			// unique help text for stage 1
+			setupHelp('Pour naviguer entre les images, utilise les flèches. Cherche des indices sur l’écran.');
+		</script>
 	</body>
 </html>
 

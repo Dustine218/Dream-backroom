@@ -6,6 +6,13 @@
 		<link rel="stylesheet" href="../css/dream.css">
 	</head>
 	<body>
+		<button class="help-button" aria-label="Aide">?</button>
+		<div class="help-overlay" id="helpOverlay">
+			<div class="help-overlay-content">
+				<button class="help-overlay-close" aria-label="Fermer">&times;</button>
+				<p id="helpText">Texte d'aide par défaut.</p>
+			</div>
+		</div>
 		<audio id="bgmIntro" loop preload="auto">
 			<source src="../AUDIO/bgm/stage1.mp3" type="audio/mpeg">
 		</audio>
@@ -13,15 +20,15 @@
 		<main class="scene">
 			<section id="wakeScene">
 				<button id="WakeUp" type="button" onclick="startWakeSequence()">Se lever</button>
-				<img id="wakeImage" class="hidden" src="../IMAGES/wake.jpg" alt="reveil">
-				<h1 id="introText" class="hidden">O&ugrave; suis-je..</h1>
+<img id="wakeImage" class="hidden" src="../IMAGES/wake.jpg" alt="réveil">
+			<h1 id="introText" class="hidden">O&ugrave; suis-je ?</h1>
 				<button id="nextStep" class="hidden" type="button" onclick="goToStory()">&gt;</button>
 			</section>
 
             
 
 			<section id="storyScene" class="hidden" aria-live="polite">
-				<img id="GuideImage" src="../IMAGES/hi.png" alt="personnage mysterieux">
+<img id="GuideImage" src="../IMAGES/hi.png" alt="personnage mystérieux">
 				<p id="guideText" class="dialogue-retro">
 					&laquo; vous ne devriez pas &ecirc;tre ici, vous avez de la chance que ce soit moi qui vous ai trouv&eacute;.
 					Sortez d'ici avant qu'ils ne vous trouvent. Je suis le seul &agrave; pouvoir vous aider &raquo;
@@ -32,7 +39,11 @@
 
 		<section id="transitionOverlay" class="hidden" aria-live="polite"></section>
 
+		<script src="../javascript/common.js"></script>
 		<script src="../javascript/stage0.js"></script>
+		<script>
+			setupHelp('Bienvenue dans DREAM ! Suis les instructions à l’écran pour commencer ton aventure.');
+		</script>
 	</body>
 </html>
 

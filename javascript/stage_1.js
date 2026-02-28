@@ -15,6 +15,23 @@ window.addEventListener('DOMContentLoaded', () => {
     let doorTypingTimer = null;
     let doorHideTimer = null;
 
+    let debutchrono = 30 * 60;
+    const timerElement = document.getElementById('timer');
+
+    if (timerElement) {
+        const updateTimer = () => {
+            let minutes = Math.floor(debutchrono / 60);
+            let seconds = debutchrono % 60;
+            const m = minutes < 10 ? "0" + minutes : minutes;
+            const s = seconds < 10 ? "0" + seconds : seconds;
+            timerElement.innerText = `${m}:${s}`;
+            debutchrono = debutchrono <= 0 ? 0 : debutchrono - 1;
+        };
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    }
+
     let stage1MusicStarted = false;
     const bgmStage1 = document.getElementById('bgmStage1');
 
@@ -27,7 +44,7 @@ window.addEventListener('DOMContentLoaded', () => {
         bgmStage1.play().then(() => {
             stage1MusicStarted = true;
         }).catch(() => {
-            // Le navigateur peut bloquer avant interaction; on réessaiera au prochain clic.
+            // Le navigateur peut bloquer avant interaction; on rï¿½essaiera au prochain clic.
         });
     }
 

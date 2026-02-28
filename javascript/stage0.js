@@ -17,7 +17,7 @@ function startIntroMusic() {
     bgm.play().then(() => {
         introMusicStarted = true;
     }).catch(() => {
-        // Si le navigateur bloque la lecture, on réessaiera au prochain clic utilisateur.
+        // Si le navigateur bloque la lecture, on rï¿½essaiera au prochain clic utilisateur.
     });
 }
 
@@ -87,20 +87,3 @@ function goToStage1() {
     }, 2000);
 }
 
-let debutchrono = 30 * 60;
-const timerElement = document.getElementById('timer');
-
-setInterval(() => {
-    if (!timerElement) {
-        return;
-    }
-
-    let minutes = parseInt(debutchrono / 60, 10);
-    let seconds = parseInt(debutchrono % 60, 10);
-
-    minutes = minutes < 10 ? "0" + minutes : minutes;
-    seconds = seconds < 10 ? "0" + seconds : seconds;
-
-    timerElement.innerText = `${minutes}:${seconds}`;
-    debutchrono = debutchrono <= 0 ? 0 : debutchrono - 1;
-}, 1000);

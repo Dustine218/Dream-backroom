@@ -17,7 +17,7 @@ function startIntroMusic() {
     bgm.play().then(() => {
         introMusicStarted = true;
     }).catch(() => {
-        // Si le navigateur bloque la lecture, on r�essaiera au prochain clic utilisateur.
+    
     });
 }
 

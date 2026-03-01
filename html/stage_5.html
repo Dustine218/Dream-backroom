@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="fr">
 	<head>
 		<meta charset="utf-8">
@@ -10,15 +10,18 @@
 		<div class="help-overlay" id="helpOverlay">
 			<div class="help-overlay-content">
 				<button class="help-overlay-close" aria-label="Fermer">&times;</button>
-				<p id="helpText">Texte d'aide par défaut.</p>
+				<p id="helpText">Texte d'aide par dÃ©faut.</p>
 			</div>
 		</div>
-		<main class="scene">
+				<audio id="bgmStage5" loop preload="auto">
+			<source src="../AUDIO/bgm/stage5_omori_sleepy.mp3" type="audio/mpeg">
+		</audio>
+<main class="scene">
 			<h1>presque..</h1>
 			<p id="hintText">
-				Le type te tape à l’œil.<br>
+				Le type te tape Ã  lâ€™Å“il.<br>
 				Mais il ne dit rien.<br>
-				Remplace‑le en texte.<br>
+				Remplaceâ€‘le en texte.<br>
 				Et il parlera.
 			</p>
 
@@ -37,7 +40,12 @@
 		<script src="../javascript/common.js"></script>
 		<script src="../javascript/stage_5.js"></script>
 		<script>
-			setupHelp('Le mot de passe est caché dans la page, essaie de remplacer le champ password par un champ texte.');
+			setupHelp('Le mot de passe est cachÃ© dans la page, essaie de remplacer le champ password par un champ texte.');
 		</script>
 	</body>
 </html>
+
+
+
+
+

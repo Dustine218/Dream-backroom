@@ -22,12 +22,11 @@
     Lorsqu'on arrive dans une pièce, on se rend compte que c’est notre chambre.. Il y’a un pc, et des cassettes. Le pc demande un mot de passe, la plupart des cassettes sont corrompus, une cassette donne sur une messagerie à décoder « ça fait un moment que tu dors…» quelques choses en lien avec le sommeil.
 
 # Etape 4/Recherche code source
-    Jsp encore soit juste un parametre soit verifier code source
+    Le [????] nous parles et nous dis des directions à éxecuter, appuyez sur les flèches afin de vous dirigez selon les conseils du monstres.
 
 # Etape 5/Change variable type en text
     Un mot de passe déja entré nous est fournit dans un formulaire. Hors on ne voit pas ce qu'il y à d'écrit. Le but de la mission est de retrouvé ce mot de passe est de l'écrire en dessous dans le champs. Afin de pouvoir voir le mot de passe entré, il faudra aller dans le code, donc faire clique droit puis inspecter et faudra retrouver l'endroit où la variable type est écrite et il suffit juste de la remplacer par "text". Cela affichera le mot de passe, puis copier coller pour poursuivre.
 
-# Etage 6/
 
 # Easter egg    
     jeu scratch permettant de comprendre qui on joue 

@@ -19,7 +19,7 @@ body {
     text-transform: uppercase;
     text-shadow: 0 0 2px #000;
 }
-
+    
 #timer {
     position: fixed;
     top: 30px;

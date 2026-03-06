@@ -8,17 +8,50 @@
 
 
     <body>
-        <div class="bloc">
-            <h2>Tu n'es encore qu'au début</h2>
-            <p>Il va falloir être créatif. Débrouille toi pour trouver une sortie</p>
-        </div>
-
+        <button class="help-button" aria-label="Aide">?</button>
+        <div class="help-overlay-content">
+				<button class="help-overlay-close" aria-label="Fermer"></button>
+				<p id="helpText">Les flèches sont des coordonnées</p>
+			</div>
+        <main>
+            <section id="storyScene" class="hidden" aria-live="polite">
+			    <p id="guideText" class="dialogue-retro">
+					    &laquo; Allez à droite ! &ecirc;Evitez le mur devant vous en reculant &eacute;
+					    Allez une seconde fois à droite	&agrave; Avancez, Avancez !! &laquo; Tournez à gauche, vite ! &ecirc;Avancez jusqu'à la porte devant vous à 2m. &raquo;
+			    </p>
+		    </section>
+        </main>
+        
         <audio id="bgmStage6" loop preload="auto">
 			<source src="../AUDIO/bgm/stage6_bonnie_lullaby.mp3" type="audio/mpeg">
 		</audio>
-    <script>
 
-  const unlockPattern = [
+
+
+        <script src="../javascript/common.js"></script>
+	
+        
+        <script>
+			setupHelp('Les flèches indiquent une direction');
+		</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+
+/*  const unlockPattern = [
         "ArrowUp","ArrowUp",
         "ArrowDown","ArrowDown",
         "ArrowLeft","ArrowRight",
@@ -85,11 +118,11 @@
     });
 
     // Redirection vers page 5, a parametrer pour que cela s'applique quand le bon paterne est fait
-    window.location.href = "file:///U:/Documents/GitHub/Dream-backroom/html/stage_5.html";
+     window.location.href = "file:///U:/Documents/GitHub/Dream-backroom/html/stage_5.html";
     window.location.replace("file:///U:/Documents/GitHub/Dream-backroom/html/stage_5.html");
-
+*/
   </script>
     
 
-</body>
+    </body>
 </html>

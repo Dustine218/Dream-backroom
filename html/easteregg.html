@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<title>DREAM - Easter Egg</title>
+		<link rel="stylesheet" href="../css/dream.css">
+	</head>
+	<body>
+		<main class="scene" id="easterScene">
+			<div class="image-frame">
+				<img id="easterEggImage" src="../IMAGES/stepone.jpg" alt="easter egg etape 1">
+			</div>
+			<div class="stage-nav">
+				<button id="easterActionBtn" type="button">Avancer</button>
+			</div>
+		</main>
+
+		<section id="jumpVideoOverlay" class="hidden" aria-live="polite">
+			<video id="jumpVideo" preload="auto" playsinline>
+				<source src="../VIDEOS/easteregg_jump.mp4" type="video/mp4">
+				<source src="../VIDEOS/easteregg_jump.mov" type="video/quicktime">
+			</video>
+		</section>
+
+		<audio id="glitchSfx" preload="auto">
+			<source src="../AUDIO/sfx/glitch_sfx.mp3" type="audio/mpeg">
+		</audio>
+
+		<section id="deathOverlay" class="hidden" aria-live="polite">
+			<p class="dialogue-retro">Vous êtes mort, une fois de plus.</p>
+		</section>
+
+		<script src="../javascript/easteregg.js"></script>
+	</body>
+</html>

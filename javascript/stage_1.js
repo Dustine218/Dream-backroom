@@ -1,4 +1,4 @@
-window.addEventListener('DOMContentLoaded', () => {
+﻿window.addEventListener('DOMContentLoaded', () => {
     const images = [
         { src: '../IMAGES/notice.jpg', alt: 'notice' },
         { src: '../IMAGES/help.png', alt: 'help' },
@@ -44,7 +44,7 @@ window.addEventListener('DOMContentLoaded', () => {
         bgmStage1.play().then(() => {
             stage1MusicStarted = true;
         }).catch(() => {
-            // Le navigateur peut bloquer avant interaction; on r�essaiera au prochain clic.
+            // Le navigateur peut bloquer avant interaction; on rï¿½essaiera au prochain clic.
         });
     }
 
@@ -70,7 +70,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const closeDrawerOverlayBtn = document.getElementById('closeDrawerOverlay');
     const drawerImageEl = document.getElementById('drawerImage');
 
-    const expectedPassword = 'Les signes sont bons\u2026 maintenant, il faut voir ce qu\u2019il se souviendra.';
+    const expectedPassword = 'COMA';
 
     function normalizePassword(value) {
         return value
@@ -312,6 +312,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     renderImage();
 });
+
 
 
 

@@ -1,9 +1,7 @@
 ﻿window.addEventListener('DOMContentLoaded', () => {
-    // on va modif apres
-    const STAGE2_PASSWORD = 'COMA';
-    const SCRATCH_GAME_URL = 'https://scratch.mit.edu/';
+    // Parametres simples a modifier.
+    const STAGE2_PASSWORD = 'Again';
     const PASSWORD_SUCCESS_URL = '';
-
 
     const introDialogueEl = document.getElementById('stage2IntroDialogue');
     const pcHotspotEl = document.getElementById('pcHotspot');
@@ -11,7 +9,6 @@
     const notesHotspotEl = document.getElementById('notesHotspot');
 
     const bgmEl = document.getElementById('bgmStage2');
-    const asystoleEl = document.getElementById('asystoleSfx');
 
     const loginOverlayEl = document.getElementById('stage2LoginOverlay');
     const closeLoginBtn = document.getElementById('closeStage2Login');
@@ -21,8 +18,6 @@
 
     const noteOverlayEl = document.getElementById('stage2NoteOverlay');
     const closeNoteBtn = document.getElementById('closeStage2Note');
-
-    const abandonOverlayEl = document.getElementById('stage2AbandonOverlay');
 
     let bgmStarted = false;
 
@@ -35,6 +30,7 @@
         bgmEl.play().then(() => {
             bgmStarted = true;
         }).catch(() => {
+            // Peut etre bloque avant interaction utilisateur.
         });
     }
 
@@ -44,14 +40,19 @@
         notesHotspotEl.classList.remove('hidden');
     }
 
+    function dismissIntro() {
+        if (introDialogueEl.classList.contains('hidden')) {
+            return;
+        }
+
+        introDialogueEl.classList.add('hidden');
+    }
+
     function startIntro() {
         introDialogueEl.classList.remove('hidden');
-
-        setTimeout(() => {
-            introDialogueEl.classList.add('hidden');
-            unlockHotspots();
-            startBgm();
-        }, 2200);
+        unlockHotspots();
+        startBgm();
+        document.addEventListener('click', dismissIntro, { once: true });
     }
 
     function showLoginOverlay() {
@@ -91,7 +92,6 @@
             showLoginStatus('success', ' ACCES AUTORISE ');
             setTimeout(() => {
                 closeLoginOverlay();
-
                 if (PASSWORD_SUCCESS_URL) {
                     window.location.href = PASSWORD_SUCCESS_URL;
                 }
@@ -110,27 +110,12 @@
         noteOverlayEl.classList.add('hidden');
     }
 
-    function triggerAbandon() {
-        abandonOverlayEl.classList.remove('hidden');
-
-        if (bgmEl) {
-            bgmEl.pause();
-        }
-
-        if (asystoleEl) {
-            asystoleEl.currentTime = 0;
-            asystoleEl.play().catch(() => {
-        
-            });
-        }
-
-        setTimeout(() => {
-            window.location.href = SCRATCH_GAME_URL;
-        }, 1200);
+    function goToEasterEgg() {
+        window.location.href = './easteregg.html';
     }
 
     pcHotspotEl.addEventListener('click', showLoginOverlay);
-    windowHotspotEl.addEventListener('click', triggerAbandon);
+    windowHotspotEl.addEventListener('click', goToEasterEgg);
     notesHotspotEl.addEventListener('click', openNotesOverlay);
 
     closeLoginBtn.addEventListener('click', closeLoginOverlay);
@@ -162,8 +147,10 @@
         }
     });
 
+    // Fallback navigateur si le son est bloque.
     document.addEventListener('click', startBgm, { once: true });
     document.addEventListener('keydown', startBgm, { once: true });
 
     startIntro();
 });
+

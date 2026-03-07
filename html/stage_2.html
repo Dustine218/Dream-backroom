@@ -10,21 +10,62 @@
 		<div class="help-overlay" id="helpOverlay">
 			<div class="help-overlay-content">
 				<button class="help-overlay-close" aria-label="Fermer">&times;</button>
-				<p id="helpText">Texte d'aide par défaut.</p>
+				<p id="helpText">Texte d'aide par defaut.</p>
 			</div>
 		</div>
-				<audio id="bgmStage2" loop preload="auto">
+
+		<audio id="bgmStage2" loop preload="auto">
 			<source src="../AUDIO/bgm/stage2_backrooms_level4.mp3" type="audio/mpeg">
 		</audio>
-	<main class="scene">
-		
+		<audio id="asystoleSfx" preload="auto">
+			<source src="../AUDIO/sfx/asystole_flatline.mp3" type="audio/mpeg">
+		</audio>
+
+		<main class="scene stage2-scene">
+			<div class="stage2-image-frame">
+				<!-- Place ton image principale ici -->
+				<img id="stage2Image" class="stage2-image" src="../IMAGES/chambre_Arthur.jpg" alt="chambre stage 2" onerror="this.onerror=null;this.src=&quot;../IMAGES/background_black_hub.png&quot;;">
+
+				<p id="stage2IntroDialogue" class="dialogue-retro">m..ma chambre..?</p>
+
+				<button id="pcHotspot" class="stage2-hotspot pc hidden" data-label="encore mon pc.." type="button" aria-label="encore mon pc"></button>
+				<button id="windowHotspot" class="stage2-hotspot window hidden" data-label="ABANDONNER??" type="button" aria-label="abandonner"></button>
+				<button id="notesHotspot" class="stage2-hotspot notes hidden" data-label="des notes..?" type="button" aria-label="notes"></button>
+			</div>
 		</main>
+
+		<section id="stage2LoginOverlay" class="hidden" aria-live="polite">
+			<div class="login-window">
+				<div class="login-titlebar">
+					<span>room_access.exe</span>
+					<button id="closeStage2Login" class="login-close" type="button" aria-label="fermer">x</button>
+				</div>
+				<div class="login-body">
+					<label for="stage2PasswordInput">password</label>
+					<input id="stage2PasswordInput" type="password" autocomplete="off">
+					<button id="submitStage2Password" type="button">valider</button>
+					<p id="stage2LoginStatus" class="login-status hidden"></p>
+				</div>
+			</div>
+		</section>
+
+		<section id="stage2NoteOverlay" class="hidden" aria-live="polite">
+			<div class="paper">
+				<button id="closeStage2Note" class="paper-close" type="button" aria-label="fermer">x</button>
+				<p>il y aura un audio lisible.</p>
+			</div>
+		</section>
+
+		<section id="stage2AbandonOverlay" class="hidden" aria-live="polite">
+			<p class="dialogue-retro">...</p>
+		</section>
 
 		<script src="../javascript/common.js"></script>
 		<script src="../javascript/stage_2.js"></script>
 		<script>
-			setupHelp('A remplir');
+			setupHelp('écoutes le, il détient la clé');
 		</script>
 	</body>
 </html>
+
 

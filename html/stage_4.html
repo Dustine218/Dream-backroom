@@ -5,10 +5,17 @@
 		<title>DREAM - Stage 4</title>
 		<link rel="stylesheet" href="../css/dream.css">
 	</head>
-
-
     <body>
-
+        <button class="help-button" aria-label="Aide">?</button>
+        <div class="help-overlay" id="helpOverlay">
+            <div class="help-overlay-content">
+                <button class="help-overlay-close" aria-label="Fermer">&times;</button>
+                <p id="helpText">Texte d'aide par dÃ©faut.</p>
+            </div>
+        </div>
+        <audio id="bgmStage6" loop preload="auto">
+			<source src="../AUDIO/bgm/stage6_bonnie_lullaby.mp3" type="audio/mpeg">
+		</audio>
 
         <main>
             <section id="storyScene" aria-live="polite">
@@ -24,97 +31,31 @@
             </section>
 		</main>
 
-        </main>
-
-        <audio id="bgmStage6" loop preload="auto">
-			<source src="../AUDIO/bgm/stage6_bonnie_lullaby.mp3" type="audio/mpeg">
-		</audio>
-
-
-
 
         <script src="../javascript/common.js"></script>
-        <script src="../javascript/stage_4.js"></script>
-	
         
         <script>
 			setupHelp('Les flèches indiquent une direction');
 		</script>
 
-  <script>
 
-/*  const unlockPattern = [
-        "ArrowUp","ArrowUp",
-        "ArrowDown","ArrowDown",
-        "ArrowLeft","ArrowRight",
-        "ArrowLeft","ArrowRight",
-        "b","a"
-    ];
+        <script>
+            const pattern = ["ArrowRight","ArrowDown","ArrowRight", "ArrowUp", "ArrowUp", "ArrowLeft", "ArrowUp", "ArrowUp"];
+            let input = [];
 
-    let progress = 0;
-    let unlocked = false;
+            document.addEventListener("keydown", function(e) {
+                input.push(e.key);
 
+                if (input.length > pattern.length) {
+                    input.shift();
+                }
 
-
-    async function fetchSecret() {
-        const errorEl = document.getElementById('error');
-        errorEl.textContent = '';
-
-        try {
-            const res = await fetch('api_secret.php', { cache: 'no-store' });
-            if (!res.ok) {
-                throw new Error('HTTP ' + res.status);
-            }
-            const data = await res.json();
-            if (data.secret) {
-                document.getElementById('secret-value').textContent = data.secret;
-                console.log("🎄 Clé privée reçue :", data.secret);
-            } else {
-                document.getElementById('secret-value').textContent = '[erreur]';
-                errorEl.textContent = 'Impossible de récupérer la clé.';
-            }
-        } catch (e) {
-            document.getElementById('secret-value').textContent = '[erreur]';
-            errorEl.textContent = 'Erreur réseau ou serveur.';
-        }
-    }
-
-           
-    function unlockFinal() {
-        if (unlocked) return;
-        unlocked = true;
-
-        const santa = document.getElementById('santa');
-        const secretContainer = document.getElementById('secret-container');
-
-        santa.classList.add('visible', 'floating');
-        secretContainer.classList.add('visible');
-
-        // Après l’animation, on va chercher la clé via l’API
-        fetchSecret();
-    }
-
-    window.addEventListener('keydown', (event) => {
-        const key = event.key;
-        const expected = unlockPattern[progress];
-
-        if (key === expected || key.toLowerCase() === expected) {
-            progress++;
-            if (progress === unlockPattern.length) {
-                unlockFinal();
-                progress = 0;
-            }
-        } else {
-            progress = 0;
-        }
-    });
-
-    // Redirection vers page 5, a parametrer pour que cela s'applique quand le bon paterne est fait
-     window.location.href = "file:///U:/Documents/GitHub/Dream-backroom/html/stage_5.html";
-    window.location.replace("file:///U:/Documents/GitHub/Dream-backroom/html/stage_5.html");
-*/
-  </script>
+                
+                if (JSON.stringify(input) === JSON.stringify(pattern)) {
+                    window.location.href = "stage_5.html"; 
+                }
+            });
+        </script>
     
-
     </body>
 </html>

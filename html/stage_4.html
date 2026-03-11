@@ -8,52 +8,38 @@
 
 
     <body>
-        <button class="help-button" aria-label="Aide">?</button>
-        <div class="help-overlay-content">
-				<button class="help-overlay-close" aria-label="Fermer"></button>
-				<p id="helpText">Les flèches sont des coordonnées</p>
-			</div>
+
+
         <main>
-            <section id="storyScene" class="hidden" aria-live="polite">
-			    <p id="guideText" class="dialogue-retro">
-					    &laquo; Allez à droite ! &ecirc;Evitez le mur devant vous en reculant &eacute;
-					    Allez une seconde fois à droite	&agrave; Avancez, Avancez !! &laquo; Tournez à gauche, vite ! &ecirc;Avancez jusqu'à la porte devant vous à 2m. &raquo;
-			    </p>
-		    </section>
+            <section id="storyScene" aria-live="polite">
+				<p id="guideText"></p>
+					<p>Allez à droite </p><br>
+                    <p>Évitez le mur devant vous en reculant ... </p><br>
+					<p>Allez une seconde fois à droite, dépéchez vous </p><br>
+                    <p>Avancez, Avancez !!!</p><br>
+                    <p>Tournez à gauche </p><br>
+                    <p>Avancez jusqu'à la porte devant vous à 2m, VITE</p><br>
+
+				</p>
+            </section>
+		</main>
+
         </main>
-        
+
         <audio id="bgmStage6" loop preload="auto">
 			<source src="../AUDIO/bgm/stage6_bonnie_lullaby.mp3" type="audio/mpeg">
 		</audio>
 
 
 
+
         <script src="../javascript/common.js"></script>
+        <script src="../javascript/stage_4.js"></script>
 	
         
         <script>
 			setupHelp('Les flèches indiquent une direction');
 		</script>
-
-
-
-
-
-Allez a droite				⟶
-Evitez le mur devant vous en reculant	⬇
-Allez une seconde fois a droite		⟶
-Avancez, Avancez			⬆⬆
-Tournez a gauche 			⬅
-Avancez jusqu'à la porte devant vous a 2m 	⬆⬆
-
-
-
-
-
-
-
-
-
 
   <script>
 

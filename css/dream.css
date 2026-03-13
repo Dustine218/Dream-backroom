@@ -524,6 +524,7 @@ label {
 }
 
 
+<<<<<<< Updated upstream
 /* Stage 4 */
 
 .card {
@@ -603,6 +604,8 @@ small {
     display:block;
         margin-top:16px;
 }
+=======
+>>>>>>> Stashed changes
 /* Stage 2 specific layout */
 .stage2-scene {
     width: 100%;
@@ -667,6 +670,10 @@ small {
     opacity: 1;
 }
 
+<<<<<<< Updated upstream
+=======
+/* Zone ecran PC */
+>>>>>>> Stashed changes
 .stage2-hotspot.pc {
     left: 32.5%;
     top: 37.5%;
@@ -674,6 +681,7 @@ small {
     height: 11.0%;
 }
 
+<<<<<<< Updated upstream
 .stage2-hotspot.window {
     left: 48.0%;
     top: 30.0%;
@@ -681,6 +689,17 @@ small {
     height: 20.0%;
 }
 
+=======
+/* Zone fenetre */
+.stage2-hotspot.window {
+    left: 55.0%;
+    top: 31.0%;
+    width: 37.5%;
+    height: 23.0%;
+}
+
+/* 3e zone interactive: feuilles au sol */
+>>>>>>> Stashed changes
 .stage2-hotspot.notes {
     left: 39.0%;
     top: 75.0%;
@@ -704,6 +723,7 @@ small {
     z-index: 1300;
     background: #000;
 }
+<<<<<<< Updated upstream
 
 #deathOverlay {
     position: fixed;
@@ -731,3 +751,5 @@ small {
     object-fit: contain;
 }
 
+=======
+>>>>>>> Stashed changes

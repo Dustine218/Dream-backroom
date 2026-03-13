@@ -1,7 +1,13 @@
 ﻿window.addEventListener('DOMContentLoaded', () => {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     // Parametres simples a modifier.
     const STAGE2_PASSWORD = 'Again';
+=======
+    // Modifie ces constantes facilement selon ton besoin.
+    const STAGE2_PASSWORD = 'COMA';
+    const SCRATCH_GAME_URL = 'https://scratch.mit.edu/';
+>>>>>>> Stashed changes
 =======
     // Modifie ces constantes facilement selon ton besoin.
     const STAGE2_PASSWORD = 'COMA';
@@ -16,6 +22,10 @@
 
     const bgmEl = document.getElementById('bgmStage2');
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+    const asystoleEl = document.getElementById('asystoleSfx');
+>>>>>>> Stashed changes
 =======
     const asystoleEl = document.getElementById('asystoleSfx');
 >>>>>>> Stashed changes
@@ -30,6 +40,11 @@
     const closeNoteBtn = document.getElementById('closeStage2Note');
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+    const abandonOverlayEl = document.getElementById('stage2AbandonOverlay');
+
+>>>>>>> Stashed changes
 =======
     const abandonOverlayEl = document.getElementById('stage2AbandonOverlay');
 
@@ -46,7 +61,11 @@
             bgmStarted = true;
         }).catch(() => {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
             // Peut etre bloque avant interaction utilisateur.
+=======
+            // Certains navigateurs exigent une interaction utilisateur.
+>>>>>>> Stashed changes
 =======
             // Certains navigateurs exigent une interaction utilisateur.
 >>>>>>> Stashed changes
@@ -59,6 +78,7 @@
         notesHotspotEl.classList.remove('hidden');
     }
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
     function dismissIntro() {
         if (introDialogueEl.classList.contains('hidden')) {
@@ -74,6 +94,8 @@
         startBgm();
         document.addEventListener('click', dismissIntro, { once: true });
 =======
+=======
+>>>>>>> Stashed changes
     function startIntro() {
         introDialogueEl.classList.remove('hidden');
 
@@ -82,6 +104,9 @@
             unlockHotspots();
             startBgm();
         }, 2200);
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     }
 
@@ -123,6 +148,10 @@
             setTimeout(() => {
                 closeLoginOverlay();
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 =======
 
 >>>>>>> Stashed changes
@@ -145,6 +174,7 @@
     }
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     function goToEasterEgg() {
         window.location.href = './easteregg.html';
     }
@@ -152,6 +182,8 @@
     pcHotspotEl.addEventListener('click', showLoginOverlay);
     windowHotspotEl.addEventListener('click', goToEasterEgg);
 =======
+=======
+>>>>>>> Stashed changes
     function triggerAbandon() {
         abandonOverlayEl.classList.remove('hidden');
 
@@ -173,6 +205,9 @@
 
     pcHotspotEl.addEventListener('click', showLoginOverlay);
     windowHotspotEl.addEventListener('click', triggerAbandon);
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     notesHotspotEl.addEventListener('click', openNotesOverlay);
 
@@ -206,7 +241,11 @@
     });
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     // Fallback navigateur si le son est bloque.
+=======
+    // Fallback navigateur: si autoplay bloque le lancement apres intro.
+>>>>>>> Stashed changes
 =======
     // Fallback navigateur: si autoplay bloque le lancement apres intro.
 >>>>>>> Stashed changes
@@ -216,6 +255,9 @@
     startIntro();
 });
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes

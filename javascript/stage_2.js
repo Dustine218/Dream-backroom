@@ -1,19 +1,7 @@
 ﻿window.addEventListener('DOMContentLoaded', () => {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    // Parametres simples a modifier.
+    
     const STAGE2_PASSWORD = 'Again';
-=======
-    // Modifie ces constantes facilement selon ton besoin.
-    const STAGE2_PASSWORD = 'COMA';
-    const SCRATCH_GAME_URL = 'https://scratch.mit.edu/';
->>>>>>> Stashed changes
-=======
-    // Modifie ces constantes facilement selon ton besoin.
-    const STAGE2_PASSWORD = 'COMA';
-    const SCRATCH_GAME_URL = 'https://scratch.mit.edu/';
->>>>>>> Stashed changes
-    const PASSWORD_SUCCESS_URL = '';
+    const PASSWORD_SUCCESS_URL = './stage_4.html';
 
     const introDialogueEl = document.getElementById('stage2IntroDialogue');
     const pcHotspotEl = document.getElementById('pcHotspot');
@@ -21,14 +9,6 @@
     const notesHotspotEl = document.getElementById('notesHotspot');
 
     const bgmEl = document.getElementById('bgmStage2');
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-    const asystoleEl = document.getElementById('asystoleSfx');
->>>>>>> Stashed changes
-=======
-    const asystoleEl = document.getElementById('asystoleSfx');
->>>>>>> Stashed changes
 
     const loginOverlayEl = document.getElementById('stage2LoginOverlay');
     const closeLoginBtn = document.getElementById('closeStage2Login');
@@ -39,16 +19,6 @@
     const noteOverlayEl = document.getElementById('stage2NoteOverlay');
     const closeNoteBtn = document.getElementById('closeStage2Note');
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-    const abandonOverlayEl = document.getElementById('stage2AbandonOverlay');
-
->>>>>>> Stashed changes
-=======
-    const abandonOverlayEl = document.getElementById('stage2AbandonOverlay');
-
->>>>>>> Stashed changes
     let bgmStarted = false;
 
     function startBgm() {
@@ -60,15 +30,7 @@
         bgmEl.play().then(() => {
             bgmStarted = true;
         }).catch(() => {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-            // Peut etre bloque avant interaction utilisateur.
-=======
-            // Certains navigateurs exigent une interaction utilisateur.
->>>>>>> Stashed changes
-=======
-            // Certains navigateurs exigent une interaction utilisateur.
->>>>>>> Stashed changes
+           
         });
     }
 
@@ -78,8 +40,6 @@
         notesHotspotEl.classList.remove('hidden');
     }
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
     function dismissIntro() {
         if (introDialogueEl.classList.contains('hidden')) {
             return;
@@ -93,21 +53,6 @@
         unlockHotspots();
         startBgm();
         document.addEventListener('click', dismissIntro, { once: true });
-=======
-=======
->>>>>>> Stashed changes
-    function startIntro() {
-        introDialogueEl.classList.remove('hidden');
-
-        setTimeout(() => {
-            introDialogueEl.classList.add('hidden');
-            unlockHotspots();
-            startBgm();
-        }, 2200);
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
     }
 
     function showLoginOverlay() {
@@ -147,14 +92,6 @@
             showLoginStatus('success', ' ACCES AUTORISE ');
             setTimeout(() => {
                 closeLoginOverlay();
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-
->>>>>>> Stashed changes
-=======
-
->>>>>>> Stashed changes
                 if (PASSWORD_SUCCESS_URL) {
                     window.location.href = PASSWORD_SUCCESS_URL;
                 }
@@ -173,42 +110,12 @@
         noteOverlayEl.classList.add('hidden');
     }
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
     function goToEasterEgg() {
         window.location.href = './easteregg.html';
     }
 
     pcHotspotEl.addEventListener('click', showLoginOverlay);
     windowHotspotEl.addEventListener('click', goToEasterEgg);
-=======
-=======
->>>>>>> Stashed changes
-    function triggerAbandon() {
-        abandonOverlayEl.classList.remove('hidden');
-
-        if (bgmEl) {
-            bgmEl.pause();
-        }
-
-        if (asystoleEl) {
-            asystoleEl.currentTime = 0;
-            asystoleEl.play().catch(() => {
-                // Peut etre bloque sans interaction sonore autorisee.
-            });
-        }
-
-        setTimeout(() => {
-            window.location.href = SCRATCH_GAME_URL;
-        }, 1200);
-    }
-
-    pcHotspotEl.addEventListener('click', showLoginOverlay);
-    windowHotspotEl.addEventListener('click', triggerAbandon);
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
     notesHotspotEl.addEventListener('click', openNotesOverlay);
 
     closeLoginBtn.addEventListener('click', closeLoginOverlay);
@@ -240,24 +147,10 @@
         }
     });
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    // Fallback navigateur si le son est bloque.
-=======
-    // Fallback navigateur: si autoplay bloque le lancement apres intro.
->>>>>>> Stashed changes
-=======
-    // Fallback navigateur: si autoplay bloque le lancement apres intro.
->>>>>>> Stashed changes
+   
     document.addEventListener('click', startBgm, { once: true });
     document.addEventListener('keydown', startBgm, { once: true });
 
     startIntro();
 });
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes

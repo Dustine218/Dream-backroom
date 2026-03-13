@@ -1,61 +1,145 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="fr">
 	<head>
 		<meta charset="utf-8">
 		<title>DREAM - Stage 4</title>
 		<link rel="stylesheet" href="../css/dream.css">
 	</head>
-    <body>
-        <button class="help-button" aria-label="Aide">?</button>
-        <div class="help-overlay" id="helpOverlay">
-            <div class="help-overlay-content">
-                <button class="help-overlay-close" aria-label="Fermer">&times;</button>
-                <p id="helpText"></p>
-            </div>
-        </div>
-        <audio id="bgmStage6" loop preload="auto">
-			<source src="../AUDIO/bgm/stage6_bonnie_lullaby.mp3" type="audio/mpeg">
+	<body>
+		<button class="help-button" aria-label="Aide">?</button>
+		<div class="help-overlay" id="helpOverlay">
+			<div class="help-overlay-content">
+				<button class="help-overlay-close" aria-label="Fermer">&times;</button>
+				<p id="helpText"></p>
+			</div>
+		</div>
+<audio id="pauseMusic" preload="auto">
+			<source src="../AUDIO/sfx/pause_music.mp3" type="audio/mpeg">
 		</audio>
 
-        <main>
-            <section id="storyScene" aria-live="polite">
-				<p id="guideText"></p>
-					<p>Allez à droite </p><br>
-                    <p>Évitez le mur devant vous en reculant ... </p><br>
-					<p>Allez une seconde fois à droite, dépéchez vous </p><br>
-                    <p>Avancez, Avancez !!!</p><br>
-                    <p>Tournez à gauche </p><br>
-                    <p>Avancez jusqu'à la porte devant vous à 2m, VITE</p><br>
-
-				</p>
-            </section>
+		<main class="scene">
+			<section id="storyScene" aria-live="polite">
+				<p id="guideText" class="dialogue-retro"></p>
+			</section>
 		</main>
 
+		<section id="blackoutOverlay" class="hidden" aria-live="polite"></section>
 
-        <script src="../javascript/common.js"></script>
-        
-        <script>
-			setupHelp('Les flèches indiquent une direction');
+		<section id="bonnieOverlay" class="hidden" aria-live="polite">
+			<img src="../IMAGES/bonnie.jpg" alt="bonnie">
+		</section>
+
+		<script src="../javascript/common.js"></script>
+		<script>
+			setupHelp('Utilise les fleches pour te deplacer.');
 		</script>
 
+		<script>
+			const PAUSE_DURATION_MS = 1500;
+			const pattern = [
+				'ArrowRight',
+				'ArrowDown',
+				'ArrowRight',
+				'ArrowUp',
+				'ArrowUp',
+				'ArrowLeft',
+				'ArrowUp',
+				'ArrowUp'
+			];
 
-        <script>
-            const pattern = ["ArrowRight","ArrowDown","ArrowRight", "ArrowUp", "ArrowUp", "ArrowLeft", "ArrowUp", "ArrowUp"];
-            let input = [];
+			const instructions = [
+				'Allez a droite',
+				'Evitez le mur devant vous en reculant',
+				'Allez une seconde fois a droite, depechez vous',
+				'Avancez, avancez',
+				'Avancez encore',
+				'Tournez a gauche',
+				'Avancez',
+				'Avancez jusqu a la porte devant vous'
+			];
 
-            document.addEventListener("keydown", function(e) {
-                input.push(e.key);
+			const guideText = document.getElementById('guideText');
+			const blackoutOverlay = document.getElementById('blackoutOverlay');
+			const bonnieOverlay = document.getElementById('bonnieOverlay');
+            const pauseMusic = document.getElementById('pauseMusic');
+            if (pauseMusic) {
+                pauseMusic.loop = true;
+            }
 
-                if (input.length > pattern.length) {
-                    input.shift();
-                }
+			let step = 0;
+			let locked = false;
+			let failed = false;
 
-                
-                if (JSON.stringify(input) === JSON.stringify(pattern)) {
-                    window.location.href = "stage_5.html"; 
-                }
-            });
-        </script>
-    
-    </body>
+			function showInstruction(index) {
+				guideText.textContent = instructions[index] || '';
+			}
+
+			function showBlackout() {
+				blackoutOverlay.classList.remove('hidden');
+				if (pauseMusic) {
+					pauseMusic.play().catch(() => {});
+				}
+			}
+
+			function hideBlackout() {
+				blackoutOverlay.classList.add('hidden');
+				if (pauseMusic) {
+					pauseMusic.pause();
+				}
+			}
+
+			function showBonnie() {
+				failed = true;
+				bonnieOverlay.classList.remove('hidden');
+			}
+
+			function advanceStep() {
+				if (step >= pattern.length) {
+					return;
+				}
+
+				locked = true;
+				showBlackout();
+
+				setTimeout(() => {
+					hideBlackout();
+					step += 1;
+
+					if (step >= pattern.length) {
+						window.location.href = 'stage_5.html';
+						return;
+					}
+
+					showInstruction(step);
+					locked = false;
+				}, PAUSE_DURATION_MS);
+			}
+
+			document.addEventListener('keydown', (event) => {
+				if (failed || locked) {
+					return;
+				}
+
+				const key = event.key;
+				if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(key)) {
+					return;
+				}
+
+				if (key !== pattern[step]) {
+					showBonnie();
+					return;
+				}
+
+				advanceStep();
+			});
+
+			showInstruction(0);
+		</script>
+	</body>
 </html>
+
+
+
+
+
+

@@ -44,15 +44,7 @@
         bgmStage1.play().then(() => {
             stage1MusicStarted = true;
         }).catch(() => {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-            // Le navigateur peut bloquer avant interaction; on raiessaiera au prochain clic.
-=======
-            // Le navigateur peut bloquer avant interaction; on rï¿½essaiera au prochain clic.
->>>>>>> Stashed changes
-=======
-            // Le navigateur peut bloquer avant interaction; on rï¿½essaiera au prochain clic.
->>>>>>> Stashed changes
+           
         });
     }
 
@@ -320,6 +312,10 @@
 
     renderImage();
 });
+
+
+
+
 
 
 

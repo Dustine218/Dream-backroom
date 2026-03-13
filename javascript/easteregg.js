@@ -4,7 +4,7 @@
     const STEP_ONE_IMAGE = '../IMAGES/stepone.jpg';
     const STEP_TWO_IMAGE = '../IMAGES/steptwo.jpg';
     const DEATH_REDIRECT_DELAY_MS = 1500;
-    const TARGET_VIDEO_DURATION_SECONDS = 2.5;
+    const TARGET_VIDEO_DURATION_SECONDS = 1.5;
 
     const imageEl = document.getElementById('easterEggImage');
     const actionBtn = document.getElementById('easterActionBtn');
@@ -64,7 +64,7 @@
         glitchSfxEl.loop = true;
         glitchSfxEl.currentTime = 0;
         glitchSfxEl.play().catch(() => {
-            // Ignore si bloque par le navigateur.
+            
         });
     }
 
@@ -114,7 +114,6 @@
         playJumpVideoThenDeath();
     });
 
-    // Reset explicite de l'etape 1 au chargement.
     imageEl.src = STEP_ONE_IMAGE;
     imageEl.alt = 'easter egg etape 1';
     actionBtn.textContent = 'Avancer';

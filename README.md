@@ -19,7 +19,7 @@
 # Etape 2/Cassette
     Lorsqu'on arrive dans une pièce, on se rend compte que c’est notre chambre.. Il y’a un pc, et des cassettes. Le pc demande un mot de passe, la plupart des cassettes sont corrompus, une cassette donne sur une messagerie à décoder « ça fait un moment que tu dors…» quelques choses en lien avec le sommeil.
 
-# Etape 4/Recherche code source
+# Etape 4/Guide [????]
     Le [????] nous parles et nous dis des directions à éxecuter, appuyez sur les flèches afin de vous dirigez selon les conseils du monstres.
 
 # Etape 5/Change variable type en text
